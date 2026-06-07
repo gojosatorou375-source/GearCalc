@@ -1,0 +1,235 @@
+/* ----------------------------------------------------
+   GEARCALC GLOBAL STYLING SYSTEM (VANILLA CSS)
+------------------------------------------------------- */
+
+:root {
+  --bg-color: #0b0e14;
+  --surface-color: #131a26;
+  --surface-hover: #1b2535;
+  --border-color: #243247;
+  --text-primary: #ffffff;
+  --text-secondary: #8a9baf;
+  --accent-color: #00f0ff;
+  --accent-transparent: rgba(0, 240, 255, 0.08);
+  --success-color: #10b981;
+  --success-transparent: rgba(16, 185, 129, 0.08);
+  --warning-color: #f59e0b;
+  --warning-transparent: rgba(245, 158, 11, 0.08);
+  --error-color: #ef4444;
+  --error-transparent: rgba(239, 68, 68, 0.08);
+  --disabled-color: #2d3748;
+  --sidebar-width: 260px;
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+/* Base resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.5px;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-color);
+}
+
+/* App Main Layout Structure */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Grid presets */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .grid-2, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+  .app-container {
+    flex-direction: column;
+  }
+  .main-content {
+    padding: 20px;
+  }
+}
+
+/* Glassmorphic Panel/Card */
+.glass-card {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card.interactive:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.05);
+  cursor: pointer;
+}
+
+.glass-card.active {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 15px 0 rgba(0, 240, 255, 0.1);
+}
+
+/* Custom buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  gap: 8px;
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: var(--bg-color);
+  font-weight: 700;
+  box-shadow: 0 4px 14px 0 rgba(0, 240, 255, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px 0 rgba(0, 240, 255, 0.3);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--accent-color);
+  color: var(--accent-color);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--accent-transparent);
+  transform: scale(1.02);
+}
+
+.btn-danger {
+  background-color: var(--error-color);
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  transform: scale(1.02);
+  box-shadow: 0 4px 14px 0 rgba(239, 68, 68, 0.25);
+}
+
+.btn:disabled {
+  background-color: var(--disabled-color);
+  color: var(--text-secondary);
+  border-color: transparent;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+/* Printable Styling Sheets */
+@media print {
+  body {
+    background-color: #fff !important;
+    color: #000 !important;
+    font-size: 12pt !important;
+  }
+  .sidebar, .nav-toggle, .btn, .no-print {
+    display: none !important;
+  }
+  .main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .glass-card {
+    background: #fff !important;
+    border: 1px solid #000 !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 20px !important;
+    padding: 15px !important;
+    border-radius: 4px !important;
+  }
+  .highlight {
+    color: #000 !important;
+    font-weight: bold !important;
+  }
+  h1, h2, h3 {
+    color: #000 !important;
+  }
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+  th, td {
+    border-bottom: 1px solid #000 !important;
+    color: #000 !important;
+    padding: 8px !important;
+  }
+}
